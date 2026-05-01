@@ -5,7 +5,7 @@
 * Gabriel Machado Palacios Muñoz - 10737221
 * Giovane Zerbinato de Jesus - 10417013
 * Lara Siqueira Goes Arthuso - 10444811
-* Sabrina Miyazaki - 10723723
+* Sabrina Miyasaki - 10723723
 
 ---
 
