@@ -1,4 +1,3 @@
-# TG4 - Modelos de Interação com Aplicação de Padrões GRASP
 
 ## Integrantes
 * Felipe Prioste Iraola - 10418916
