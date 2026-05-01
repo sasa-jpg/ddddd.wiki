@@ -42,7 +42,7 @@ sequenceDiagram
 
     C-->>T: exibirConfirmacao()
     T-->>P: Registro realizado com sucesso!
-    deactivate C
+    deactivate C```
 
 ---
 
