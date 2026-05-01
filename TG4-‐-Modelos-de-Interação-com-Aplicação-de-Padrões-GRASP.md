@@ -9,7 +9,6 @@
 ---
 
 ## 1. Diagrama de Sequência de Projeto
-Considerando o caso de uso principal: **Registrar Ocorrência**.
 
 ```mermaid
 sequenceDiagram
