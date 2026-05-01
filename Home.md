@@ -46,7 +46,7 @@ sequenceDiagram
     deactivate C
     deactivate T
 ```
----
+
 
 ## 2. Aplicação dos Padrões GRASP
 A modelagem do diagrama de interação buscou a atribuição de responsabilidades de forma metódica, utilizando os princípios GRASP para garantir a qualidade do projeto de software:
