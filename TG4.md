@@ -51,10 +51,12 @@ sequenceDiagram
 
 ## 2. Aplicação dos Padrões GRASP
 
-Controlador (Controller): Foi utilizada a classe OcorrenciaController como o objeto responsável por receber e coordenar os eventos do sistema vindos da TelaRegistro. O uso deste padrão evita que a camada de interface possua lógica de negócio, promovendo a Alta Coesão.
+## 2. Aplicação dos Padrões GRASP
 
-Especialista na Informação (Information Expert): As responsabilidades de validarDados() e gerarProtocolo() foram atribuídas à classe Ocorrencia. Por ser a detentora dos atributos (data, local, descrição), a classe é a especialista natural para realizar tais operações, o que apoia o Baixo Acoplamento.
+Controlador: A classe OcorrenciaController foi usada como ponto central para receber as ações da TelaRegistro e organizar o fluxo do sistema. Isso evita que a interface precise lidar com regras de negócio, deixando cada parte com sua responsabilidade e mantendo o sistema mais organizado.
 
-Fabricação Pura (Pure Fabrication): Seguindo os conceitos apresentados em aula, foi criada a classe ArmazenamentoPersistente. A atribuição da responsabilidade de gravação de dados a uma classe de domínio como a Ocorrencia prejudicaria sua coesão. Assim, essa "invenção" técnica permite manter a lógica de domínio separada da persistência.
+Especialista na Informação: A validação dos dados e a geração do protocolo ficaram com a classe Ocorrencia, já que ela possui essas informações. Dessa forma, faz mais sentido que ela mesma execute essas tarefas, sem depender do controlador para manipular seus dados, o que ajuda a reduzir o acoplamento.
 
-Indireção: O objeto ArmazenamentoPersistente atua como um mediador entre o controlador e o banco de dados. Esta indireção evita o acoplamento direto entre os componentes, facilitando o reuso e a manutenção do sistema.
+Fabricação Pura: Foi criada a classe ArmazenamentoPersistente para cuidar apenas da parte de salvar os dados. Se isso ficasse dentro da Ocorrencia, a classe acabaria acumulando responsabilidades que não são dela. Separar isso ajuda a manter o código mais limpo e organizado.
+
+Indireção: A classe ArmazenamentoPersistente também funciona como uma ponte entre o controlador e o banco de dados. Isso evita que o sistema fique diretamente dependente do banco, facilitando mudanças futuras e manutenção.
