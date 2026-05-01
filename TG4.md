@@ -15,36 +15,37 @@ Considerando o caso de uso principal: **Registrar Ocorrência**.
 ```mermaid
 sequenceDiagram
     autonumber
-    actor P as Policial
-    participant T as TelaRegistro
-    participant C as OcorrenciaController
-    participant O as Ocorrencia
-    participant AP as ArmazenamentoPersistente
+    actor P as :Policial
+    participant T as :TelaRegistro
+    participant C as :OcorrenciaController
+    participant O as :Ocorrencia
+    participant AP as :ArmazenamentoPersistente
 
-    Note over C: GRASP: Controlador
     P->>T: confirmarRegistro(dados)
-    T->>C: registrarOcorrencia(dados)
     activate T
+    T->>C: registrarOcorrencia(dados)
     activate C
     
+    %% Padrão Especialista: A Ocorrência valida a si mesma
     C->>O: validarDados(dados)
     activate O
-    Note right of O: GRASP: Especialista
     O-->>C: dadosValidos
     deactivate O
     
+    %% Regra de Negócio RN01
     C->>O: gerarProtocolo()
     
+    %% Padrão Fabricação: Classe criada para não sobrecarregar a Ocorrência
     C->>AP: salvar(Ocorrencia)
     activate AP
-    Note right of AP: GRASP: Fabricação Pura
     AP-->>C: sucesso
     deactivate AP
 
     C-->>T: exibirConfirmacao()
-    T-->>P: Registro realizado com sucesso!
+    T-->>P: "Registro realizado com sucesso!"
     deactivate C
     deactivate T
+
 ```
 
 
