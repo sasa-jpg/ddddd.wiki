@@ -44,7 +44,7 @@ sequenceDiagram
     T-->>P: Registro realizado com sucesso!
     deactivate C
 
-##2. Aplicação dos Padrões GRASP
+## 2. Aplicação dos Padrões GRASP
 A modelagem do diagrama de interação buscou a atribuição de responsabilidades de forma metódica, utilizando os princípios GRASP para garantir a qualidade do projeto de software:
 
 Controlador (Controller): Foi utilizada a classe OcorrenciaController como o objeto responsável por receber e coordenar os eventos do sistema vindos da TelaRegistro. O uso deste padrão evita que a camada de interface possua lógica de negócio, promovendo a Alta Coesão da interface de usuário.
